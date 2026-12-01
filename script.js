@@ -643,9 +643,7 @@ function render() {
   $("gjPd").textContent = rp(h.pend);
   $("gjKs").textContent = "- " + rp(h.kasbon);
 
-  /* =====================================
-     RIWAYAT GAJI
-  ===================================== */
+  /* RIWAYAT GAJI */
 
   const totCup = DATA.riwayat.reduce(
     (a, x) => a + Number(x.totalCup || 0), 0
@@ -663,7 +661,6 @@ function render() {
 
           <div class="d">📅 ${tgl(r.waktu)}</div>
 
-          <!-- TOMBOL HAPUS TETAP TERPISAH -->
           <button
             class="del"
             onclick="hapus('riwayat','${esc(r.id)}','🗑️','Hapus riwayat gaji ini?')"
@@ -674,7 +671,6 @@ function render() {
             <span>${num(r.totalCup)} cup</span>
           </div>
 
-          <!-- PESANAN DAN IKON MATA -->
           <div class="row">
             <span>📦 Pesanan</span>
 
@@ -705,7 +701,6 @@ function render() {
             </span>
           </div>
 
-          <!-- RINCIAN CAFE -->
           ${window._riwayatTerbuka[r.id] ? `
             <div class="rincian-cafe">
               ${
@@ -744,3 +739,208 @@ function render() {
       `).join("")
     : empty("📜", "Belum ada riwayat gaji");
 }
+
+/* =========================================
+   TAMBAHAN FITUR PROFIL
+========================================= */
+
+/* BUKA DAN TUTUP MENU PROFIL */
+
+function toggleMenuProfil(paksa) {
+  const menu = $("menuProfil");
+  if (!menu) return;
+
+  if (typeof paksa === "boolean") {
+    menu.classList.toggle("terbuka", paksa);
+  } else {
+    menu.classList.toggle("terbuka");
+  }
+}
+
+/* PILIH FOTO PROFIL */
+
+function pilihFotoProfil() {
+  const input = $("inputFotoProfil");
+  if (input) input.click();
+}
+
+/* TAMPILKAN FOTO PROFIL */
+
+function tampilkanFotoProfil(foto) {
+  const fotoKecil = $("fotoProfil");
+  const fotoBesar = $("fotoProfilBesar");
+  const inisialKecil = $("inisialProfil");
+  const inisialBesar = $("inisialProfilBesar");
+
+  if (foto) {
+    if (fotoKecil) {
+      fotoKecil.src = foto;
+      fotoKecil.style.display = "block";
+    }
+
+    if (fotoBesar) {
+      fotoBesar.src = foto;
+      fotoBesar.style.display = "block";
+    }
+
+    if (inisialKecil) inisialKecil.style.display = "none";
+    if (inisialBesar) inisialBesar.style.display = "none";
+  } else {
+    if (fotoKecil) fotoKecil.style.display = "none";
+    if (fotoBesar) fotoBesar.style.display = "none";
+
+    if (inisialKecil) inisialKecil.style.display = "block";
+    if (inisialBesar) inisialBesar.style.display = "block";
+  }
+}
+
+/* SIMPAN FOTO KE PENYIMPANAN BROWSER */
+
+function siapkanFotoProfil() {
+  const input = $("inputFotoProfil");
+  if (!input) return;
+
+  input.addEventListener("change", function() {
+    const file = this.files && this.files[0];
+    if (!file) return;
+
+    if (!file.type.startsWith("image/")) {
+      toast("⚠️ Pilih file gambar");
+      return;
+    }
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+      const gambar = new Image();
+
+      gambar.onload = function() {
+        const canvas = document.createElement("canvas");
+        const ukuranMaks = 320;
+
+        let lebar = gambar.width;
+        let tinggi = gambar.height;
+
+        if (lebar > tinggi && lebar > ukuranMaks) {
+          tinggi = tinggi * ukuranMaks / lebar;
+          lebar = ukuranMaks;
+        } else if (tinggi > ukuranMaks) {
+          lebar = lebar * ukuranMaks / tinggi;
+          tinggi = ukuranMaks;
+        }
+
+        canvas.width = lebar;
+        canvas.height = tinggi;
+
+        const ctx = canvas.getContext("2d");
+        ctx.drawImage(gambar, 0, 0, lebar, tinggi);
+
+        const hasil = canvas.toDataURL("image/jpeg", 0.75);
+
+        try {
+          localStorage.setItem("sms_foto_profil", hasil);
+          tampilkanFotoProfil(hasil);
+          toast("✅ Foto profil berhasil disimpan");
+          toggleMenuProfil(false);
+        } catch (error) {
+          console.error(error);
+          toast("⚠️ Foto terlalu besar, coba gambar lain");
+        }
+      };
+
+      gambar.src = event.target.result;
+    };
+
+    reader.readAsDataURL(file);
+  });
+}
+
+/* GANTI TEMA GELAP DAN TERANG */
+
+function gantiTema() {
+  const temaSekarang = document.body.getAttribute("data-theme");
+  const temaBaru = temaSekarang === "light" ? "dark" : "light";
+
+  if (temaBaru === "light") {
+    document.body.setAttribute("data-theme", "light");
+  } else {
+    document.body.removeAttribute("data-theme");
+  }
+
+  localStorage.setItem("sms_tema", temaBaru);
+
+  toast(
+    temaBaru === "light"
+      ? "☀️ Tema terang diaktifkan"
+      : "🌙 Tema gelap diaktifkan"
+  );
+}
+
+/* MEMUAT TEMA YANG TERSIMPAN */
+
+function muatTemaProfil() {
+  const tema = localStorage.getItem("sms_tema");
+
+  if (tema === "light") {
+    document.body.setAttribute("data-theme", "light");
+  } else {
+    document.body.removeAttribute("data-theme");
+  }
+}
+
+/* STATUS PENYIMPANAN DAN INTERNET */
+
+function perbaruiStatusProfil() {
+  const status = $("statusProfil");
+  const internet = $("statusInternet");
+
+  if (status) {
+    status.textContent = $("modeLabel")
+      ? $("modeLabel").textContent
+      : "Belum diketahui";
+  }
+
+  if (internet) {
+    internet.textContent = navigator.onLine
+      ? "🌐 Internet terhubung"
+      : "⚠️ Tidak ada koneksi internet";
+  }
+}
+
+/* MUAT ULANG HALAMAN */
+
+function muatUlangHalaman() {
+  location.reload();
+}
+
+/* =========================================
+   MENYIAPKAN FITUR PROFIL
+========================================= */
+
+(function mulaiFiturProfil() {
+  const fotoTersimpan = localStorage.getItem("sms_foto_profil");
+
+  tampilkanFotoProfil(fotoTersimpan);
+  muatTemaProfil();
+  siapkanFotoProfil();
+
+  window.addEventListener("online", perbaruiStatusProfil);
+  window.addEventListener("offline", perbaruiStatusProfil);
+
+  document.addEventListener("click", function(event) {
+    const area = document.querySelector(".profil-area");
+    const menu = $("menuProfil");
+
+    if (
+      area &&
+      menu &&
+      !area.contains(event.target)
+    ) {
+      toggleMenuProfil(false);
+    }
+  });
+
+  setInterval(perbaruiStatusProfil, 3000);
+
+  perbaruiStatusProfil();
+})();
