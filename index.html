@@ -35,22 +35,80 @@
       <h1>SINAR MULIA SABLON</h1>
       <small>Kalkulator Gaji</small>
     </div>
+
     <div class="mode" id="modeLabel">⏳</div>
+
+    <!-- TAMBAHAN PROFIL -->
+    <div class="profil-area">
+      <button class="profil-trigger" id="tombolProfil"
+        type="button" onclick="toggleMenuProfil()" title="Profil">
+        <img id="fotoProfil" alt="Foto profil">
+        <span id="inisialProfil">👤</span>
+      </button>
+      <div class="profil-nama-animasi">
+  <span>NAIF ALAMRIE</span>
+</div>
+<div class="profil-menu" id="menuProfil">
+        <div class="profil-judul">PROFIL PENGGUNA</div>
+
+        <div class="profil-foto-besar">
+          <img id="fotoProfilBesar" alt="Foto profil">
+          <span id="inisialProfilBesar">👤</span>
+        </div>
+
+        <button class="profil-item" type="button"
+          onclick="pilihFotoProfil()">
+          📷 Ganti Foto Profil
+        </button>
+
+        <button class="profil-item" type="button"
+          onclick="gantiTema()">
+          🌗 Ganti Tema Gelap / Terang
+        </button>
+
+        <div class="profil-status">
+          <small>Mode penyimpanan:</small>
+          <strong id="statusProfil">Memeriksa...</strong>
+          <small id="statusInternet">Memeriksa koneksi...</small>
+        </div>
+
+        <button class="profil-item" type="button"
+          onclick="muatUlangHalaman()">
+          🔄 Muat Ulang
+        </button>
+
+        <button class="profil-item profil-tutup" type="button"
+          onclick="toggleMenuProfil(false)">
+          Tutup
+        </button>
+      </div>
+    </div>
+
+    <input type="file" id="inputFotoProfil" accept="image/*" hidden>
   </header>
 
   <main>
+
     <!-- A. PEMESANAN -->
     <div class="page active" id="p-pesan">
       <h2>📦 Pemesanan</h2>
+
       <div class="card">
         <label>☕ Pilih Cafe</label>
         <select id="selCafe"></select>
 
         <label>🥤 Jumlah Cup</label>
-        <input type="number" id="inCup" inputmode="numeric" placeholder="contoh: 500" min="1">
+        <input type="number" id="inCup"
+          inputmode="numeric"
+          placeholder="contoh: 500" min="1">
 
-        <div class="preview" id="prevHitung">Pilih cafe &amp; isi jumlah cup</div>
-        <button class="btn" onclick="tambahPesanan()">➕ Simpan Pesanan</button>
+        <div class="preview" id="prevHitung">
+          Pilih cafe &amp; isi jumlah cup
+        </div>
+
+        <button class="btn" onclick="tambahPesanan()">
+          ➕ Simpan Pesanan
+        </button>
       </div>
 
       <h2 style="font-size:16px">🧾 Daftar Pesanan</h2>
@@ -72,13 +130,16 @@
           <div class="l">🥤 Total Cup</div>
           <div class="n" id="pdCup">0</div>
         </div>
+
         <div class="stat">
           <div class="l">📦 Pesanan</div>
           <div class="n" id="pdJml">0</div>
         </div>
       </div>
 
-      <h2 style="font-size:16px;margin-top:18px">📊 Per Cafe</h2>
+      <h2 style="font-size:16px;margin-top:18px">
+        📊 Per Cafe
+      </h2>
       <div id="pdCafe"></div>
     </div>
 
@@ -88,8 +149,14 @@
 
       <div class="card">
         <label>💰 Jumlah Kasbon (Rp)</label>
-        <input type="number" id="inKasbon" inputmode="numeric" placeholder="contoh: 100000" min="1">
-        <button class="btn" onclick="tambahKasbon()">➕ Simpan Kasbon</button>
+
+        <input type="number" id="inKasbon"
+          inputmode="numeric"
+          placeholder="contoh: 100000" min="1">
+
+        <button class="btn" onclick="tambahKasbon()">
+          ➕ Simpan Kasbon
+        </button>
       </div>
 
       <div class="big">
@@ -106,12 +173,18 @@
 
       <div class="card">
         <label>☕ Nama Cafe</label>
-        <input type="text" id="inCafe" placeholder="contoh: Kopi Senja">
+
+        <input type="text" id="inCafe"
+          placeholder="contoh: Kopi Senja">
 
         <label>💲 Tarif per Cup (Rp)</label>
-        <input type="number" id="inTarif" inputmode="numeric" value="50" min="1">
 
-        <button class="btn" onclick="tambahCafe()">➕ Simpan Cafe</button>
+        <input type="number" id="inTarif"
+          inputmode="numeric" value="50" min="1">
+
+        <button class="btn" onclick="tambahCafe()">
+          ➕ Simpan Cafe
+        </button>
       </div>
 
       <h2 style="font-size:16px">📍 Daftar Cafe</h2>
@@ -133,25 +206,31 @@
           <span>🥤 Total Cup</span>
           <span id="gjCup">0</span>
         </div>
+
         <div class="row">
           <span>📦 Jumlah Pesanan</span>
           <span id="gjJml">0</span>
         </div>
+
         <div class="row">
           <span>💵 Pendapatan</span>
           <span class="plus" id="gjPd">Rp0</span>
         </div>
+
         <div class="row">
           <span>💸 Kasbon</span>
           <span class="minus" id="gjKs">- Rp0</span>
         </div>
+
         <div class="row" style="font-size:18px">
           <b>✅ Gaji</b>
           <b id="gjGaji2">Rp0</b>
         </div>
       </div>
 
-      <button class="btn green" onclick="gajiDiterima()">✅ GAJI DITERIMA</button>
+      <button class="btn green" onclick="gajiDiterima()">
+        ✅ GAJI DITERIMA
+      </button>
 
       <p style="color:var(--muted);font-size:12px;text-align:center;margin-top:10px;line-height:1.5">
         Data pemesanan, pendapatan &amp; kasbon baru di-reset setelah tombol ini ditekan. Daftar cafe tetap aman 🔒
@@ -163,17 +242,34 @@
       <h2>📜 Riwayat Gaji</h2>
       <div id="listRiwayat"></div>
     </div>
+
   </main>
- 
 
   <!-- NAVIGASI -->
   <nav id="nav">
-    <button class="active" data-p="pesan"><span>📦</span>Pesan</button>
-    <button data-p="pendapatan"><span>💵</span>Pendapatan</button>
-    <button data-p="kasbon"><span>💸</span>Kasbon</button>
-    <button data-p="cafe"><span>🏪</span>Cafe</button>
-    <button data-p="gaji"><span>🧮</span>Gaji</button>
-    <button data-p="riwayat"><span>📜</span>Riwayat</button>
+    <button class="active" data-p="pesan">
+      <span>📦</span>Pesan
+    </button>
+
+    <button data-p="pendapatan">
+      <span>💵</span>Pendapatan
+    </button>
+
+    <button data-p="kasbon">
+      <span>💸</span>Kasbon
+    </button>
+
+    <button data-p="cafe">
+      <span>🏪</span>Cafe
+    </button>
+
+    <button data-p="gaji">
+      <span>🧮</span>Gaji
+    </button>
+
+    <button data-p="riwayat">
+      <span>📜</span>Riwayat
+    </button>
   </nav>
 </section>
 
@@ -182,6 +278,7 @@
   <div class="mbox">
     <div class="e" id="mE">❓</div>
     <p id="mT"></p>
+
     <div class="mbtn">
       <button class="no" id="mNo">Batal</button>
       <button class="yes" id="mYes">Ya</button>
